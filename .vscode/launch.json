@@ -2,12 +2,11 @@
     "version": "0.2.0",
     "configurations": [
         {
-            // The target machine: A1200 with a 68060 and 64 MB fast RAM, KS 3.1. 64 MB needs
-            // 32-bit addressing, which the A1200's own 68EC020 doesn't have.
-            // cpu_speed=max can run faster than a real 50 MHz 060, so time effects on the real machine.
+            // A1200 at its own speed with 64 MB fast RAM, KS 3.1. 64 MB needs 32-bit addressing,
+            // which the A1200's own 68EC020 doesn't have: this is a full 68020.
             "type": "amiga-assembly",
             "request": "launch",
-            "name": "WinUAE Debug (A1200, 68060, 64 MB fast, KS 3.1)",
+            "name": "WinUAE Debug (A1200, 68020, 64 MB fast, KS 3.1)",
             "stopOnEntry": false,
             "program": "${workspaceFolder}/uae/dh0/debug",
             "remoteProgram": "SYS:debug",
@@ -16,21 +15,11 @@
                 "-s",
                 "kickstart_rom_file=${workspaceFolder}/roms/kick31.rom",
                 "-s",
-                "cpu_model=68060",
-                "-s",
-                "fpu_model=68060",
+                "cpu_model=68020",
                 "-s",
                 "cpu_24bit_addressing=false",
                 "-s",
-                "cpu_compatible=false",
-                "-s",
-                "cpu_speed=max",
-                "-s",
-                "cycle_exact=false",
-                "-s",
-                "cpu_cycle_exact=false",
-                "-s",
-                "cpu_memory_cycle_exact=false",
+                "cpu_speed=real",
                 "-s",
                 "chipset=aga",
                 "-s",
