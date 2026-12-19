@@ -1,0 +1,6 @@
+build/
+**/*.o
+# Ignore build artifacts in the root of uae/dh0, but keep subdirectories (c/, s/)
+uae/dh0/*
+!uae/dh0/*/
+uae/dh0/s/startup-sequence

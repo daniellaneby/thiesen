@@ -1,0 +1,35 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "amiga-assembly",
+            "request": "launch",
+            "name": "WinUAE Debug (A1200, KS 3.1)",
+            "stopOnEntry": false,
+            "program": "${workspaceFolder}/uae/dh0/debug",
+            "remoteProgram": "SYS:debug",
+            "emulatorType": "winuae",
+            "emulatorArgs": [
+                "-s",
+                "kickstart_rom_file=${workspaceFolder}/roms/kick31.rom",
+                "-s",
+                "cpu_model=68020",
+                "-s",
+                "cpu_24bit_addressing=true",
+                "-s",
+                "cpu_speed=real",
+                "-s",
+                "chipset=aga",
+                "-s",
+                "chipset_compatible=A1200",
+                "-s",
+                "chipmem_size=4",
+                "-s",
+                "fastmem_size=0",
+                "-s",
+                "filesystem=rw,dh0:${workspaceFolder}/uae/dh0"
+            ],
+            "preLaunchTask": "build debug"
+        }
+    ]
+}
