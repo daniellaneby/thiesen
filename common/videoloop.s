@@ -4,14 +4,14 @@
 
 ; Plays a 192x142 video strip forward and back, copied from fast RAM into one chip buffer.
 
-VIDEOLOOP_PLANES            EQU 8
+VIDEOLOOP_PLANES            EQU 6
 VIDEOLOOP_WIDTH             EQU 192                                                       ; Pixels
 VIDEOLOOP_HEIGHT            EQU 142                                                       ; Lines
 VIDEOLOOP_MAX_FRAMES        EQU 15                                                        ; Longest strip
 VIDEOLOOP_BYTES_PER_ROW     EQU VIDEOLOOP_WIDTH/8                                         ; 24
 VIDEOLOOP_FRAME_PLANE_BYTES EQU VIDEOLOOP_BYTES_PER_ROW*VIDEOLOOP_HEIGHT                  ; 3408
-VIDEOLOOP_FRAME_BYTES       EQU VIDEOLOOP_FRAME_PLANE_BYTES*VIDEOLOOP_PLANES              ; 27264
-VIDEOLOOP_PALETTE_BYTES     EQU 2112                                                      ; pal8, 256 colours
+VIDEOLOOP_FRAME_BYTES       EQU VIDEOLOOP_FRAME_PLANE_BYTES*VIDEOLOOP_PLANES              ; 20448
+VIDEOLOOP_PALETTE_BYTES     EQU 528                                                       ; pal8, 64 colours
 VIDEOLOOP_FRAME_VBLS        EQU 3                                                         ; 16.7 fps
 
 ; Strip data for VideoLoop_Init; \1 = path without extension.
@@ -43,14 +43,15 @@ VideoLoop_Init:
                             move.l     (a2),a0
                             move.l     4(a2),d0
                             sub.l      a0,d0                                              ; Strip bytes
-                            lsr.l      #3,d0                                              ; Plane bytes
-                            move.l     d0,VideoLoop_PlaneBytes
                             move.l     d0,d1
+                            divu.w     #VIDEOLOOP_PLANES,d1
+                            and.l      #$ffff,d1                                          ; Plane bytes
+                            move.l     d1,VideoLoop_PlaneBytes
                             divu.w     #VIDEOLOOP_FRAME_PLANE_BYTES,d1                    ; Frames
                             subq.w     #1,d1
                             move.w     d1,VideoLoop_LastFrame
 
-                            add.l      d0,d0                                              ; Strip longwords
+                            lsr.l      #2,d0                                              ; Strip longwords
                             lea        VideoLoop_Frames,a1
                             bra.s      .start
 .copy:
@@ -114,9 +115,9 @@ VideoLoop_Copper:
                             dc.w       DDFSTRT,$0058
                             dc.w       DDFSTOP,$00b0
                             dc.w       FMODE,0
-                            dc.w       BPLCON0,$0210
+                            dc.w       BPLCON0,$6200                                      ; 6 bitplanes
                             dc.w       BPLCON1,0
-                            dc.w       BPLCON2,0
+                            dc.w       BPLCON2,$0200                                      ; KILLEHB: 64 colours
                             dc.w       BPLCON4,$0011
                             dc.w       BPL1MOD,0
                             dc.w       BPL2MOD,0
@@ -127,8 +128,6 @@ VideoLoop_BitplanePointers:
                             dc.w       BPL4PTH,0,BPL4PTL,0
                             dc.w       BPL5PTH,0,BPL5PTL,0
                             dc.w       BPL6PTH,0,BPL6PTL,0
-                            dc.w       BPL7PTH,0,BPL7PTL,0
-                            dc.w       BPL8PTH,0,BPL8PTL,0
 VideoLoop_Palette:
                             dcb.b      VIDEOLOOP_PALETTE_BYTES,0                          ; Filled by Init
                             dc.w       BPLCON3,$0c00
