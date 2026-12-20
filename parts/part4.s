@@ -1,8 +1,6 @@
-; Demoes the text writer: one static line in the AMIGAROM font, drawn
-; once by Init into one bitplane of Screen, white on black.
-
-P4_TEXT_X        EQU 48                                                 ; 27 characters: (320-216)/2 = 52, down to a multiple of 8
-P4_TEXT_Y        EQU (SCREEN_HEIGHT-TEXTWRITER_CHAR_HEIGHT)/2           ; Centred: 120
+P4_LINES         EQU 6                                                  ; In Part4_Text
+P4_LINE_HEIGHT   EQU TEXTWRITER_CHAR_HEIGHT+4                           ; 20
+P4_TEXT_Y        EQU (SCREEN_HEIGHT-P4_LINES*P4_LINE_HEIGHT)/2          ; Centred block: 68
 
                  SECTION    Part4, CODE_P
 
@@ -13,10 +11,23 @@ Part4_Init:
                  jsr        WaitBlitter                                 ; The CPU draws into it next
 
                  lea        Part4_Text,a0
-                 lea        Screen,a1
-                 move.w     #P4_TEXT_X,d0
                  move.w     #P4_TEXT_Y,d1
+.line:
+                 move.l     a0,a2
+.length:
+                 tst.b      (a2)+
+                 bne.s      .length                                     ; a2 = next line
+                 move.l     a0,d0
+                 sub.l      a2,d0                                       ; -(length+1)
+                 add.w      #SCREEN_WIDTH/TEXTWRITER_CHAR_WIDTH+1,d0    ; Free characters
+                 lsr.w      #1,d0                                       ; Half on the left
+                 lsl.w      #3,d0                                       ; Pixels
+                 lea        Screen,a1
                  jsr        TextWriter_DrawString
+                 move.l     a2,a0
+                 add.w      #P4_LINE_HEIGHT,d1
+                 cmp.l      #Part4_TextEnd,a0
+                 blo.s      .line
 
                  lea        Screen,a0
                  lea        Part4_BitplanePointers+2,a1
@@ -35,7 +46,14 @@ Part4_Interrupt:
 
                  SECTION    Part4_Data, DATA_P
 
-Part4_Text:      dc.b       "TRIBUTE TO THIESEN - BY KFC",0
+; P4_LINES lines, 0-terminated, at most 40 characters each.
+Part4_Text:      dc.b       "This little unfinished gem was",0
+                 dc.b       "recently discovered. it has been",0
+                 dc.b       "hidden away for 28 years and now",0
+                 dc.b       "it was time to finish it .",0
+                 dc.b       0
+                 dc.b       "tribute to thiesen/keso",0
+Part4_TextEnd:
                  EVEN
 
                  SECTION    Part4_Copper, DATA_C

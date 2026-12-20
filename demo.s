@@ -97,13 +97,13 @@ MainLoop:
                        INCLUDE        "common/music.s"                                                                   ; LightSpeedPlayer
                        ENDIF
                        INCLUDE        "common/textwriter.s"                                                              ; Static text into a bitplane; after music.s, as it ends in a data section
+                       INCLUDE        "common/videoloop.s"                                                               ; Video strip player for parts 5 and up; defines VideoLoop_Strip, so before the parts
 
 ***********************************
 ********** Definitions ************
 ***********************************
 
                        INCLUDE        "include/offsets.i"                                                                ; Custom chip, CIA and IRQ vector EQUs
-                       INCLUDE        "include/sharedpool.i"                                                             ; SharedChip_Reserve/SharedFast_Reserve, before the parts; opens the shared BSS sections, so it stays before sintab.s
 
                        INCLUDE        "common/sintab.s"                                                                  ; Sintab/Costab, used by SinScale/CosScale
 
@@ -115,12 +115,20 @@ MainLoop:
                        INCLUDE        "parts/part2.s"
                        INCLUDE        "parts/part3.s"
                        INCLUDE        "parts/part4.s"
-
-***********************************
-********** After the parts *******
-***********************************
-
-                       INCLUDE        "common/sharedpool.s"                                                              ; Shared pools, sized by the parts' SharedChip_Reserve/SharedFast_Reserve
+                       INCLUDE        "parts/part5.s"
+                       INCLUDE        "parts/part6.s"
+                       INCLUDE        "parts/part7.s"
+                       INCLUDE        "parts/part8.s"
+                       INCLUDE        "parts/part9.s"
+                       INCLUDE        "parts/part10.s"
+                       INCLUDE        "parts/part11.s"
+                       INCLUDE        "parts/part12.s"
+                       INCLUDE        "parts/part13.s"
+                       INCLUDE        "parts/part14.s"
+                       INCLUDE        "parts/part15.s"
+                       INCLUDE        "parts/part16.s"
+                       INCLUDE        "parts/part17.s"
+                       INCLUDE        "parts/part18.s"
 
 ***********************************
 ********** PartData **************
@@ -128,9 +136,23 @@ MainLoop:
 
                        SECTION        PartData, DATA_P
 
-PartTable:             dc.l           500,Part2_Init,Part2_Run,Part2_Interrupt                                           ; 9 waves of 54 frames, ends on the first frame
+PartTable:             dc.l           500,Part4_Init,Part4_Run,Part4_Interrupt                                           ; The intro text
+                       dc.l           750,Part2_Init,Part2_Run,Part2_Interrupt
                        dc.l           1000,Part3_Init,Part3_Run,Part3_Interrupt
-                       dc.l           1500,Part4_Init,Part4_Run,Part4_Interrupt                                          ; The text writer demo
+                       dc.l           1250,Part5_Init,Part5_Run,Part5_Interrupt
+                       dc.l           1500,Part6_Init,Part6_Run,Part6_Interrupt
+                       dc.l           1750,Part7_Init,Part7_Run,Part7_Interrupt
+                       dc.l           2000,Part8_Init,Part8_Run,Part8_Interrupt
+                       dc.l           2250,Part9_Init,Part9_Run,Part9_Interrupt
+                       dc.l           2500,Part10_Init,Part10_Run,Part10_Interrupt
+                       dc.l           2750,Part11_Init,Part11_Run,Part11_Interrupt
+                       dc.l           3000,Part12_Init,Part12_Run,Part12_Interrupt
+                       dc.l           3250,Part13_Init,Part13_Run,Part13_Interrupt
+                       dc.l           3500,Part14_Init,Part14_Run,Part14_Interrupt
+                       dc.l           3750,Part15_Init,Part15_Run,Part15_Interrupt
+                       dc.l           4000,Part16_Init,Part16_Run,Part16_Interrupt
+                       dc.l           4250,Part17_Init,Part17_Run,Part17_Interrupt
+                       dc.l           4500,Part18_Init,Part18_Run,Part18_Interrupt
                        dc.l           -1,-1
 
                        IFEQ           TEST_PART

@@ -1,9 +1,3 @@
-; A hand-wave from gfx/t1.mpg (frames 241-259, every other one: the video
-; is 15 fps doubled to 30), played forward and back, centred on the screen.
-; The 10 frames lie in chip RAM, stacked top to bottom in one 192x1420
-; picture (gfx/t1wave.png, made by tools/mpg2strip.py), so showing a frame
-; only moves the copper's bitplane pointers.
-
 P2_PLANES             EQU 8
 P2_WIDTH              EQU 192                                                       ; Pixels, the video's size
 P2_HEIGHT             EQU 142                                                       ; Lines
