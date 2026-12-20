@@ -24,6 +24,22 @@ VideoLoop_Raw\@:
 VideoLoop_RawEnd\@:
                             ENDM
 
+; Body of PartN_Run for a part showing a strip; \1 = part number.
+; With keys on the Frame channel in MRocket2 (PARTN_FRAME_SYNCED), the strip frame is PartN_Frame,
+; otherwise the strip plays forward and back by itself.
+VideoLoop_PartRun:          MACRO
+                            IFD        PART\1_FRAME_SYNCED
+                            move.l     FrameCounter,d0
+                            sub.l      #PART\1_START_FRAME,d0                             ; d0 = frame within the part
+                            lea        Part\1_Tracks,a0
+                            jsr        Sync_ApplyTracks                                   ; Part\1_Frame
+                            move.w     Part\1_Frame,d0
+                            jmp        VideoLoop_SetFrame
+                            ELSE
+                            jmp        VideoLoop_Run
+                            ENDC
+                            ENDM
+
                             SECTION    VideoLoop, CODE_P
 
 ; a0 = strip, a6 = CUSTOM; trashes d0-d2/a0-a2.
@@ -86,6 +102,23 @@ VideoLoop_Run:
                             move.w     d0,VideoLoop_Frame
                             bra.s      VideoLoop_ShowFrame
 .done:
+                            rts
+
+; Shows strip frame d0.w (clamped to the strip) if it is not already shown; trashes d0-d2/a0/a1.
+VideoLoop_SetFrame:
+                            tst.w      d0
+                            bpl.s      .notneg
+                            moveq      #0,d0
+.notneg:
+                            cmp.w      VideoLoop_LastFrame,d0
+                            bls.s      .clamped
+                            move.w     VideoLoop_LastFrame,d0
+.clamped:
+                            cmp.w      VideoLoop_Frame,d0
+                            beq.s      .same
+                            move.w     d0,VideoLoop_Frame
+                            bra.s      VideoLoop_ShowFrame
+.same:
                             rts
 
 ; d0.w = frame; trashes d0-d2/a0/a1.

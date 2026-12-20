@@ -21,6 +21,10 @@
     {
       "id": "v2",
       "name": "Fade"
+    },
+    {
+      "id": "v3",
+      "name": "Frame"
     }
   ],
   "scenes": [
@@ -447,7 +451,90 @@
       }
     },
     "167": {
-      "scene": 2
+      "scene": 2,
+      "values": {
+        "v3": 0
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "171": {
+      "values": {
+        "v3": 9
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "175": {
+      "values": {
+        "v3": 0
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "179": {
+      "values": {
+        "v3": 9
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "183": {
+      "values": {
+        "v3": 0
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "187": {
+      "values": {
+        "v3": 9
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "191": {
+      "values": {
+        "v3": 0
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "195": {
+      "values": {
+        "v3": 9
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "199": {
+      "values": {
+        "v3": 0
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "203": {
+      "values": {
+        "v3": 9
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "207": {
+      "values": {
+        "v3": 0
+      }
     },
     "209": {
       "scene": 3

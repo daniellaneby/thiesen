@@ -105,16 +105,35 @@ Part20_Tracks:
 	dc.w	$FFFF
 	dc.l	0
 
+; Part2 values: dc.l variable, then dc.w frame,value,ramp ... $FFFF
+Part2_Tracks:
+	dc.l	Part2_Frame		; Frame
+	dc.w	0,$0000,1		; 0 ramp
+	dc.w	24,$0009,1		; 9 ramp
+	dc.w	48,$0000,1		; 0 ramp
+	dc.w	72,$0009,1		; 9 ramp
+	dc.w	96,$0000,1		; 0 ramp
+	dc.w	120,$0009,1		; 9 ramp
+	dc.w	144,$0000,1		; 0 ramp
+	dc.w	168,$0009,1		; 9 ramp
+	dc.w	192,$0000,1		; 0 ramp
+	dc.w	216,$0009,1		; 9 ramp
+	dc.w	240,$0000,0		; 0
+	dc.w	$FFFF
+	dc.l	0
+
 ; Tables of the running run, for code shared by several runs (set by <Scene>_Init_<n>)
 	EVEN
 Part19_TracksPtr:	dc.l	Part19_Tracks
 Part20_TracksPtr:	dc.l	Part20_Tracks
+Part2_TracksPtr:	dc.l	Part2_Tracks
 
 ; Variables written by Sync_ApplyTracks
 	EVEN
 Part19_Fade1:	dc.w	0		; Part19 Fade1
 Part20_Index:	dc.w	0		; Part20 Index
 Part20_Fade:	dc.w	0		; Part20 Fade
+Part2_Frame:	dc.w	0		; Part2 Frame
 
 ; Emulator probe for MRocket2 (Settings > Export > Emulator probe)
 	EVEN

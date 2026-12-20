@@ -5,7 +5,7 @@ Part6_Init:
                  jmp        VideoLoop_Init
 
 Part6_Run:
-                 jmp        VideoLoop_Run
+                 VideoLoop_PartRun 6
 
 Part6_Interrupt:
                  rts
