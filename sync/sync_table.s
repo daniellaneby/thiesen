@@ -7,20 +7,21 @@ PartTable:
 	dc.l	750,Part19_Init,Part19_Run,Part19_Interrupt		; Part19 (PART19_END_FRAME)
 	dc.l	1002,Part20_Init,Part20_Run,Part20_Interrupt		; Part20 (PART20_END_FRAME)
 	dc.l	1254,Part2_Init,Part2_Run,Part2_Interrupt		; Part2 (PART2_END_FRAME)
-	dc.l	1506,Part3_Init,Part3_Run,Part3_Interrupt		; Part3 (PART3_END_FRAME)
-	dc.l	1752,Part5_Init,Part5_Run,Part5_Interrupt		; Part5 (PART5_END_FRAME)
-	dc.l	2004,Part6_Init,Part6_Run,Part6_Interrupt		; Part6 (PART6_END_FRAME)
-	dc.l	2256,Part7_Init,Part7_Run,Part7_Interrupt		; Part7 (PART7_END_FRAME)
-	dc.l	2502,Part8_Init,Part8_Run,Part8_Interrupt		; Part8 (PART8_END_FRAME)
-	dc.l	2754,Part9_Init,Part9_Run,Part9_Interrupt		; Part9 (PART9_END_FRAME)
-	dc.l	3006,Part10_Init,Part10_Run,Part10_Interrupt		; Part10 (PART10_END_FRAME)
-	dc.l	3252,Part11_Init,Part11_Run,Part11_Interrupt		; Part11 (PART11_END_FRAME)
-	dc.l	3504,Part12_Init,Part12_Run,Part12_Interrupt		; Part12 (PART12_END_FRAME)
-	dc.l	3756,Part13_Init,Part13_Run,Part13_Interrupt		; Part13 (PART13_END_FRAME)
-	dc.l	4002,Part14_Init,Part14_Run,Part14_Interrupt		; Part14 (PART14_END_FRAME)
-	dc.l	4254,Part15_Init,Part15_Run,Part15_Interrupt		; Part15 (PART15_END_FRAME)
-	dc.l	4506,Part16_Init,Part16_Run,Part16_Interrupt		; Part16 (PART16_END_FRAME)
-	dc.l	4752,Part17_Init,Part17_Run,Part17_Interrupt		; Part17 (PART17_END_FRAME)
+	dc.l	1710,Part21_Init,Part21_Run,Part21_Interrupt		; Part21 (PART21_END_FRAME)
+	dc.l	1962,Part3_Init,Part3_Run,Part3_Interrupt		; Part3 (PART3_END_FRAME)
+	dc.l	2208,Part5_Init,Part5_Run,Part5_Interrupt		; Part5 (PART5_END_FRAME)
+	dc.l	2460,Part6_Init,Part6_Run,Part6_Interrupt		; Part6 (PART6_END_FRAME)
+	dc.l	2712,Part7_Init,Part7_Run,Part7_Interrupt		; Part7 (PART7_END_FRAME)
+	dc.l	2958,Part8_Init,Part8_Run,Part8_Interrupt		; Part8 (PART8_END_FRAME)
+	dc.l	3210,Part9_Init,Part9_Run,Part9_Interrupt		; Part9 (PART9_END_FRAME)
+	dc.l	3462,Part10_Init,Part10_Run,Part10_Interrupt		; Part10 (PART10_END_FRAME)
+	dc.l	3708,Part11_Init,Part11_Run,Part11_Interrupt		; Part11 (PART11_END_FRAME)
+	dc.l	3960,Part12_Init,Part12_Run,Part12_Interrupt		; Part12 (PART12_END_FRAME)
+	dc.l	4212,Part13_Init,Part13_Run,Part13_Interrupt		; Part13 (PART13_END_FRAME)
+	dc.l	4458,Part14_Init,Part14_Run,Part14_Interrupt		; Part14 (PART14_END_FRAME)
+	dc.l	4710,Part15_Init,Part15_Run,Part15_Interrupt		; Part15 (PART15_END_FRAME)
+	dc.l	4962,Part16_Init,Part16_Run,Part16_Interrupt		; Part16 (PART16_END_FRAME)
+	dc.l	5208,Part17_Init,Part17_Run,Part17_Interrupt		; Part17 (PART17_END_FRAME)
 	dc.l	12672,Part18_Init,Part18_Run,Part18_Interrupt		; Part18 (PART18_END_FRAME)
 	dc.l	-1,-1
 
@@ -122,11 +123,174 @@ Part2_Tracks:
 	dc.w	$FFFF
 	dc.l	0
 
+; Part21 values: dc.l variable, then dc.w frame,value,ramp ... $FFFF
+Part21_Tracks:
+	dc.l	Part21_Index		; Index
+	dc.w	0,$0001,0		; 1
+	dc.w	12,$0002,0		; 2
+	dc.w	24,$0003,0		; 3
+	dc.w	36,$0004,0		; 4
+	dc.w	48,$0005,0		; 5
+	dc.w	60,$0006,0		; 6
+	dc.w	72,$0007,0		; 7
+	dc.w	84,$0008,0		; 8
+	dc.w	96,$0009,0		; 9
+	dc.w	108,$000A,0		; 10
+	dc.w	120,$000B,0		; 11
+	dc.w	132,$000C,0		; 12
+	dc.w	144,$000D,0		; 13
+	dc.w	156,$000E,0		; 14
+	dc.w	168,$000F,0		; 15
+	dc.w	180,$0010,0		; 16
+	dc.w	192,$0011,0		; 17
+	dc.w	204,$0012,0		; 18
+	dc.w	216,$0013,0		; 19
+	dc.w	228,$0012,0		; 18
+	dc.w	240,$0011,0		; 17
+	dc.w	252,$0010,0		; 16
+	dc.w	264,$000F,0		; 15
+	dc.w	276,$000E,0		; 14
+	dc.w	288,$000D,0		; 13
+	dc.w	300,$000C,0		; 12
+	dc.w	312,$000B,0		; 11
+	dc.w	324,$000A,0		; 10
+	dc.w	336,$0009,0		; 9
+	dc.w	348,$0008,0		; 8
+	dc.w	360,$0007,0		; 7
+	dc.w	372,$0006,0		; 6
+	dc.w	384,$0005,0		; 5
+	dc.w	396,$0004,0		; 4
+	dc.w	408,$0003,0		; 3
+	dc.w	420,$0002,0		; 2
+	dc.w	432,$0001,0		; 1
+	dc.w	444,$0000,0		; 0
+	dc.w	$FFFF
+	dc.l	Part21_Fade		; Fade
+	dc.w	0,$0000,1		; 0 ramp
+	dc.w	6,$000F,0		; 15
+	dc.w	12,$0000,1		; 0 ramp
+	dc.w	18,$000F,0		; 15
+	dc.w	24,$0000,1		; 0 ramp
+	dc.w	30,$000F,0		; 15
+	dc.w	36,$0000,1		; 0 ramp
+	dc.w	42,$000F,0		; 15
+	dc.w	48,$0000,1		; 0 ramp
+	dc.w	54,$000F,0		; 15
+	dc.w	60,$0000,1		; 0 ramp
+	dc.w	66,$000F,0		; 15
+	dc.w	72,$0000,1		; 0 ramp
+	dc.w	78,$000F,0		; 15
+	dc.w	84,$0000,1		; 0 ramp
+	dc.w	90,$000F,0		; 15
+	dc.w	96,$0000,1		; 0 ramp
+	dc.w	102,$000F,0		; 15
+	dc.w	108,$0000,1		; 0 ramp
+	dc.w	114,$000F,0		; 15
+	dc.w	120,$0000,1		; 0 ramp
+	dc.w	126,$000F,0		; 15
+	dc.w	132,$0000,1		; 0 ramp
+	dc.w	138,$000F,0		; 15
+	dc.w	144,$0000,1		; 0 ramp
+	dc.w	150,$000F,0		; 15
+	dc.w	156,$0000,1		; 0 ramp
+	dc.w	162,$000F,0		; 15
+	dc.w	168,$0000,1		; 0 ramp
+	dc.w	174,$000F,0		; 15
+	dc.w	180,$0000,1		; 0 ramp
+	dc.w	186,$000F,0		; 15
+	dc.w	192,$0000,1		; 0 ramp
+	dc.w	198,$000F,0		; 15
+	dc.w	204,$0000,1		; 0 ramp
+	dc.w	210,$000F,0		; 15
+	dc.w	216,$0000,1		; 0 ramp
+	dc.w	222,$000F,0		; 15
+	dc.w	228,$0000,1		; 0 ramp
+	dc.w	234,$000F,0		; 15
+	dc.w	240,$0000,1		; 0 ramp
+	dc.w	246,$000F,0		; 15
+	dc.w	252,$0000,1		; 0 ramp
+	dc.w	258,$000F,0		; 15
+	dc.w	264,$0000,1		; 0 ramp
+	dc.w	270,$000F,0		; 15
+	dc.w	276,$0000,1		; 0 ramp
+	dc.w	282,$000F,0		; 15
+	dc.w	288,$0000,1		; 0 ramp
+	dc.w	294,$000F,0		; 15
+	dc.w	300,$0000,1		; 0 ramp
+	dc.w	306,$000F,0		; 15
+	dc.w	312,$0000,1		; 0 ramp
+	dc.w	318,$000F,0		; 15
+	dc.w	324,$0000,1		; 0 ramp
+	dc.w	330,$000F,0		; 15
+	dc.w	336,$0000,1		; 0 ramp
+	dc.w	342,$000F,0		; 15
+	dc.w	348,$0000,1		; 0 ramp
+	dc.w	354,$000F,0		; 15
+	dc.w	360,$0000,1		; 0 ramp
+	dc.w	366,$000F,0		; 15
+	dc.w	372,$0000,1		; 0 ramp
+	dc.w	378,$000F,0		; 15
+	dc.w	384,$0000,1		; 0 ramp
+	dc.w	390,$000F,0		; 15
+	dc.w	396,$0000,1		; 0 ramp
+	dc.w	402,$000F,0		; 15
+	dc.w	408,$0000,1		; 0 ramp
+	dc.w	414,$000F,0		; 15
+	dc.w	420,$0000,1		; 0 ramp
+	dc.w	426,$000F,0		; 15
+	dc.w	432,$0000,1		; 0 ramp
+	dc.w	438,$000F,0		; 15
+	dc.w	444,$0000,1		; 0 ramp
+	dc.w	450,$000F,0		; 15
+	dc.w	$FFFF
+	dc.l	Part21_Prev		; Prev
+	dc.w	0,$0000,0		; 0
+	dc.w	12,$0001,0		; 1
+	dc.w	24,$0002,0		; 2
+	dc.w	36,$0003,0		; 3
+	dc.w	48,$0004,0		; 4
+	dc.w	60,$0005,0		; 5
+	dc.w	72,$0006,0		; 6
+	dc.w	84,$0007,0		; 7
+	dc.w	96,$0008,0		; 8
+	dc.w	108,$0009,0		; 9
+	dc.w	120,$000A,0		; 10
+	dc.w	132,$000B,0		; 11
+	dc.w	144,$000C,0		; 12
+	dc.w	156,$000D,0		; 13
+	dc.w	168,$000E,0		; 14
+	dc.w	180,$000F,0		; 15
+	dc.w	192,$0010,0		; 16
+	dc.w	204,$0011,0		; 17
+	dc.w	216,$0012,0		; 18
+	dc.w	228,$0013,0		; 19
+	dc.w	240,$0012,0		; 18
+	dc.w	252,$0011,0		; 17
+	dc.w	264,$0010,0		; 16
+	dc.w	276,$000F,0		; 15
+	dc.w	288,$000E,0		; 14
+	dc.w	300,$000D,0		; 13
+	dc.w	312,$000C,0		; 12
+	dc.w	324,$000B,0		; 11
+	dc.w	336,$000A,0		; 10
+	dc.w	348,$0009,0		; 9
+	dc.w	360,$0008,0		; 8
+	dc.w	372,$0007,0		; 7
+	dc.w	384,$0006,0		; 6
+	dc.w	396,$0005,0		; 5
+	dc.w	408,$0004,0		; 4
+	dc.w	420,$0003,0		; 3
+	dc.w	432,$0002,0		; 2
+	dc.w	444,$0001,0		; 1
+	dc.w	$FFFF
+	dc.l	0
+
 ; Tables of the running run, for code shared by several runs (set by <Scene>_Init_<n>)
 	EVEN
 Part19_TracksPtr:	dc.l	Part19_Tracks
 Part20_TracksPtr:	dc.l	Part20_Tracks
 Part2_TracksPtr:	dc.l	Part2_Tracks
+Part21_TracksPtr:	dc.l	Part21_Tracks
 
 ; Variables written by Sync_ApplyTracks
 	EVEN
@@ -134,6 +298,9 @@ Part19_Fade1:	dc.w	0		; Part19 Fade1
 Part20_Index:	dc.w	0		; Part20 Index
 Part20_Fade:	dc.w	0		; Part20 Fade
 Part2_Frame:	dc.w	0		; Part2 Frame
+Part21_Index:	dc.w	0		; Part21 Index
+Part21_Fade:	dc.w	0		; Part21 Fade
+Part21_Prev:	dc.w	0		; Part21 Prev
 
 ; Emulator probe for MRocket2 (Settings > Export > Emulator probe)
 	EVEN

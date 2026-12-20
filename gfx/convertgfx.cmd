@@ -42,3 +42,5 @@ rem kfc.iff is 7 bitplanes / 128 colours; kfc_idx.png is an indexed PNG made fro
 .\amigeconv.exe -f palette -p pal8 -c 128 -x kfc_idx.png kfc.pal
 rem amiga1.iff is 5 bitplanes / 32 colours; amiga1.png is an indexed PNG made from it (colour index = IFF colour index, 1-20 are the letters)
 .\amigeconv.exe -f bitplane -d 5 amiga1.png amiga1.raw
+rem lag.iff is 5 bitplanes / 32 colours; lag.png is an indexed PNG made from it (colour index = IFF colour index, 1-19 are the letters)
+.\amigeconv.exe -f bitplane -d 5 lag.png lag.raw
