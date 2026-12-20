@@ -96,6 +96,7 @@ MainLoop:
                        IFEQ           PLAY_MUSIC-1
                        INCLUDE        "common/music.s"                                                                   ; LightSpeedPlayer
                        ENDIF
+                       INCLUDE        "common/textwriter.s"                                                              ; Static text into a bitplane; after music.s, as it ends in a data section
 
 ***********************************
 ********** Definitions ************
@@ -113,6 +114,7 @@ MainLoop:
                        INCLUDE        "parts/part1.s"
                        INCLUDE        "parts/part2.s"
                        INCLUDE        "parts/part3.s"
+                       INCLUDE        "parts/part4.s"
 
 ***********************************
 ********** After the parts *******
@@ -128,6 +130,7 @@ MainLoop:
 
 PartTable:             dc.l           500,Part2_Init,Part2_Run,Part2_Interrupt                                           ; 9 waves of 54 frames, ends on the first frame
                        dc.l           1000,Part3_Init,Part3_Run,Part3_Interrupt
+                       dc.l           1500,Part4_Init,Part4_Run,Part4_Interrupt                                          ; The text writer demo
                        dc.l           -1,-1
 
                        IFEQ           TEST_PART
