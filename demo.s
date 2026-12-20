@@ -135,6 +135,9 @@ MainLoop:
                        INCLUDE        "parts/part16.s"
                        INCLUDE        "parts/part17.s"
                        INCLUDE        "parts/part18.s"
+                       INCLUDE        "parts/part19.s"
+                       INCLUDE        "parts/part20.s"
+                       INCLUDE        "sync/sync_code.s"                                     ; Sync_ApplyTracks, Sync_FindSub
 
 ***********************************
 ********** PartData **************

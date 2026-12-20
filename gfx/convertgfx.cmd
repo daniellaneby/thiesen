@@ -37,3 +37,8 @@ cd /d "%~dp0"
 .\amigeconv.exe -f palette -p pal8 -c 64 -x t2spread.png t2spread.pal
 .\amigeconv.exe -f bitplane -d 6 t2arm.png t2arm.raw
 .\amigeconv.exe -f palette -p pal8 -c 64 -x t2arm.png t2arm.pal
+rem kfc.iff is 7 bitplanes / 128 colours; kfc_idx.png is an indexed PNG made from it (amigeconv cannot read the IFF or an RGBA PNG)
+.\amigeconv.exe -f bitplane -d 7 kfc_idx.png kfc.raw
+.\amigeconv.exe -f palette -p pal8 -c 128 -x kfc_idx.png kfc.pal
+rem amiga1.iff is 5 bitplanes / 32 colours; amiga1.png is an indexed PNG made from it (colour index = IFF colour index, 1-20 are the letters)
+.\amigeconv.exe -f bitplane -d 5 amiga1.png amiga1.raw
