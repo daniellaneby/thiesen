@@ -4,3 +4,6 @@ build/
 uae/dh0/*
 !uae/dh0/*/
 uae/dh0/s/startup-sequence
+/sync/recordings
+uae/winuae.exe
+sync/music-preview.wav
