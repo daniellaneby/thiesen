@@ -1,0 +1,1259 @@
+{
+  "version": 2,
+  "platform": "amiga",
+  "bpm": 125,
+  "rowsPerBeat": 4,
+  "rowsPerBar": 16,
+  "rowCount": 2112,
+  "tempoChanges": [],
+  "audioFile": "music-preview.wav",
+  "audioOffsetMs": 0,
+  "hexInput": true,
+  "channels": [
+    {
+      "id": "v0",
+      "name": "Fade1"
+    },
+    {
+      "id": "v1",
+      "name": "Index"
+    },
+    {
+      "id": "v2",
+      "name": "Fade"
+    },
+    {
+      "id": "v3",
+      "name": "Frame"
+    },
+    {
+      "id": "v4",
+      "name": "Prev"
+    }
+  ],
+  "scenes": [
+    {
+      "index": 1,
+      "name": "Part4",
+      "title": "Part 4"
+    },
+    {
+      "index": 2,
+      "name": "Part2",
+      "title": "Part 2"
+    },
+    {
+      "index": 3,
+      "name": "Part3",
+      "title": "Part 3"
+    },
+    {
+      "index": 4,
+      "name": "Part5",
+      "title": "Part 5"
+    },
+    {
+      "index": 5,
+      "name": "Part6",
+      "title": "Part 6"
+    },
+    {
+      "index": 6,
+      "name": "Part7",
+      "title": "Part 7"
+    },
+    {
+      "index": 7,
+      "name": "Part8",
+      "title": "Part 8"
+    },
+    {
+      "index": 8,
+      "name": "Part9",
+      "title": "Part 9"
+    },
+    {
+      "index": 9,
+      "name": "Part10",
+      "title": "Part 10"
+    },
+    {
+      "index": 10,
+      "name": "Part11",
+      "title": "Part 11"
+    },
+    {
+      "index": 11,
+      "name": "Part12",
+      "title": "Part 12"
+    },
+    {
+      "index": 12,
+      "name": "Part13",
+      "title": "Part 13"
+    },
+    {
+      "index": 13,
+      "name": "Part14",
+      "title": "Part 14"
+    },
+    {
+      "index": 14,
+      "name": "Part15",
+      "title": "Part 15"
+    },
+    {
+      "index": 15,
+      "name": "Part16",
+      "title": "Part 16"
+    },
+    {
+      "index": 16,
+      "name": "Part17",
+      "title": "Part 17"
+    },
+    {
+      "index": 17,
+      "name": "Part18",
+      "title": "Part 18"
+    },
+    {
+      "index": 18,
+      "name": "Part19",
+      "title": "Part 19"
+    },
+    {
+      "index": 19,
+      "name": "Part20",
+      "title": "Part 20"
+    },
+    {
+      "index": 20,
+      "name": "Part21",
+      "title": "Part 21"
+    },
+    {
+      "index": 21,
+      "name": "Part22",
+      "title": "Part 22"
+    }
+  ],
+  "rows": {
+    "0": {
+      "scene": 1
+    },
+    "83": {
+      "scene": 18,
+      "values": {
+        "v0": 0
+      },
+      "ramps": {
+        "v0": true
+      }
+    },
+    "91": {
+      "values": {
+        "v0": 255
+      }
+    },
+    "117": {
+      "values": {
+        "v0": 255
+      },
+      "ramps": {
+        "v0": true
+      }
+    },
+    "124": {
+      "values": {
+        "v0": 0
+      }
+    },
+    "125": {
+      "scene": 19,
+      "values": {
+        "v1": 1,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "126": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "127": {
+      "values": {
+        "v1": 2,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "128": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "129": {
+      "values": {
+        "v1": 3,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "130": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "131": {
+      "values": {
+        "v1": 4,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "132": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "133": {
+      "values": {
+        "v1": 5,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "134": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "135": {
+      "values": {
+        "v1": 6,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "136": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "137": {
+      "values": {
+        "v1": 7,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "138": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "139": {
+      "values": {
+        "v1": 8,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "140": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "141": {
+      "values": {
+        "v1": 9,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "142": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "143": {
+      "values": {
+        "v1": 10,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "144": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "145": {
+      "values": {
+        "v1": 11,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "146": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "147": {
+      "values": {
+        "v1": 12,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "148": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "149": {
+      "values": {
+        "v1": 13,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "150": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "151": {
+      "values": {
+        "v1": 14,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "152": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "153": {
+      "values": {
+        "v1": 15,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "154": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "155": {
+      "values": {
+        "v1": 16,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "156": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "157": {
+      "values": {
+        "v1": 17,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "158": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "159": {
+      "values": {
+        "v1": 18,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "160": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "161": {
+      "values": {
+        "v1": 19,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "162": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "163": {
+      "values": {
+        "v1": 20,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "164": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "165": {
+      "values": {
+        "v1": 21,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "166": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "167": {
+      "scene": 2,
+      "values": {
+        "v3": 0
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "171": {
+      "values": {
+        "v3": 9
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "175": {
+      "values": {
+        "v3": 0
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "179": {
+      "values": {
+        "v3": 9
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "183": {
+      "values": {
+        "v3": 0
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "187": {
+      "values": {
+        "v3": 9
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "191": {
+      "values": {
+        "v3": 0
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "195": {
+      "values": {
+        "v3": 9
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "199": {
+      "values": {
+        "v3": 0
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "203": {
+      "values": {
+        "v3": 9
+      },
+      "ramps": {
+        "v3": true
+      }
+    },
+    "207": {
+      "values": {
+        "v3": 0
+      }
+    },
+    "209": {
+      "scene": 20,
+      "values": {
+        "v1": 1,
+        "v4": 0,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "210": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "211": {
+      "values": {
+        "v1": 2,
+        "v4": 1,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "212": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "213": {
+      "values": {
+        "v1": 3,
+        "v4": 2,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "214": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "215": {
+      "values": {
+        "v1": 4,
+        "v4": 3,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "216": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "217": {
+      "values": {
+        "v1": 5,
+        "v4": 4,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "218": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "219": {
+      "values": {
+        "v1": 6,
+        "v4": 5,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "220": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "221": {
+      "values": {
+        "v1": 7,
+        "v4": 6,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "222": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "223": {
+      "values": {
+        "v1": 8,
+        "v4": 7,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "224": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "225": {
+      "values": {
+        "v1": 9,
+        "v4": 8,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "226": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "227": {
+      "values": {
+        "v1": 10,
+        "v4": 9,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "228": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "229": {
+      "values": {
+        "v1": 11,
+        "v4": 10,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "230": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "231": {
+      "values": {
+        "v1": 12,
+        "v4": 11,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "232": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "233": {
+      "values": {
+        "v1": 13,
+        "v4": 12,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "234": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "235": {
+      "values": {
+        "v1": 14,
+        "v4": 13,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "236": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "237": {
+      "values": {
+        "v1": 15,
+        "v4": 14,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "238": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "239": {
+      "values": {
+        "v1": 16,
+        "v4": 15,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "240": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "241": {
+      "values": {
+        "v1": 17,
+        "v4": 16,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "242": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "243": {
+      "values": {
+        "v1": 18,
+        "v4": 17,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "244": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "245": {
+      "values": {
+        "v1": 19,
+        "v4": 18,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "246": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "247": {
+      "values": {
+        "v1": 18,
+        "v4": 19,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "248": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "249": {
+      "values": {
+        "v1": 17,
+        "v4": 18,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "250": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "251": {
+      "values": {
+        "v1": 16,
+        "v4": 17,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "252": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "253": {
+      "values": {
+        "v1": 15,
+        "v4": 16,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "254": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "255": {
+      "values": {
+        "v1": 14,
+        "v4": 15,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "256": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "257": {
+      "values": {
+        "v1": 13,
+        "v4": 14,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "258": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "259": {
+      "values": {
+        "v1": 12,
+        "v4": 13,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "260": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "261": {
+      "values": {
+        "v1": 11,
+        "v4": 12,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "262": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "263": {
+      "values": {
+        "v1": 10,
+        "v4": 11,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "264": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "265": {
+      "values": {
+        "v1": 9,
+        "v4": 10,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "266": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "267": {
+      "values": {
+        "v1": 8,
+        "v4": 9,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "268": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "269": {
+      "values": {
+        "v1": 7,
+        "v4": 8,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "270": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "271": {
+      "values": {
+        "v1": 6,
+        "v4": 7,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "272": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "273": {
+      "values": {
+        "v1": 5,
+        "v4": 6,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "274": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "275": {
+      "values": {
+        "v1": 4,
+        "v4": 5,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "276": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "277": {
+      "values": {
+        "v1": 3,
+        "v4": 4,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "278": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "279": {
+      "values": {
+        "v1": 2,
+        "v4": 3,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "280": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "281": {
+      "values": {
+        "v1": 1,
+        "v4": 2,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "282": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "283": {
+      "values": {
+        "v1": 0,
+        "v4": 1,
+        "v2": 0
+      },
+      "ramps": {
+        "v2": true
+      }
+    },
+    "284": {
+      "values": {
+        "v2": 15
+      }
+    },
+    "285": {
+      "scene": 21
+    },
+    "327": {
+      "scene": 3
+    },
+    "369": {
+      "scene": 4
+    },
+    "410": {
+      "scene": 5
+    },
+    "452": {
+      "scene": 6
+    },
+    "494": {
+      "scene": 7
+    },
+    "535": {
+      "scene": 8
+    },
+    "577": {
+      "scene": 9
+    },
+    "619": {
+      "scene": 10
+    },
+    "660": {
+      "scene": 11
+    },
+    "702": {
+      "scene": 12
+    },
+    "744": {
+      "scene": 13
+    },
+    "785": {
+      "scene": 14
+    },
+    "827": {
+      "scene": 15
+    },
+    "869": {
+      "scene": 16
+    },
+    "910": {
+      "scene": 17
+    }
+  },
+  "bookmarks": [
+    {
+      "row": 0,
+      "name": "Intro"
+    },
+    {
+      "row": 83,
+      "name": "KFC fade"
+    },
+    {
+      "row": 125,
+      "name": "Letters"
+    },
+    {
+      "row": 167,
+      "name": "Pic part 1"
+    },
+    {
+      "row": 209,
+      "name": "Lag"
+    },
+    {
+      "row": 285,
+      "name": "Credits"
+    },
+    {
+      "row": 327,
+      "name": "Pic part 2"
+    },
+    {
+      "row": 369,
+      "name": "Pic part 3"
+    },
+    {
+      "row": 410,
+      "name": "Pic part 4"
+    },
+    {
+      "row": 452,
+      "name": "Pic part 5"
+    },
+    {
+      "row": 494,
+      "name": "Pic part 6"
+    },
+    {
+      "row": 535,
+      "name": "Pic part 7"
+    },
+    {
+      "row": 577,
+      "name": "Pic part 8"
+    },
+    {
+      "row": 619,
+      "name": "Pic part 9"
+    }
+  ],
+  "export": {
+    "target": "parttable",
+    "partTableLabel": "PartTable",
+    "dispatch": true,
+    "frameCounterLabel": "FrameCounter",
+    "probe": true,
+    "names": {
+      "start": "{NAME}_START_FRAME{n}",
+      "end": "{NAME}_END_FRAME{n}",
+      "length": "{NAME}_LENGTH{n}",
+      "cue": "{name}_{cue}",
+      "variable": "{name}_{channel}",
+      "subLength": "{NAME}_SUB{sub}_LENGTH{n}",
+      "subTable": "{name}_SubTable{n}",
+      "subRoutine": "{name}_{subname}",
+      "trackList": "{name}_Tracks{n}",
+      "enabled": "{NAME}_ENABLED",
+      "synced": "{NAME}_{CHANNEL}_SYNCED",
+      "tracksPtr": "{name}_TracksPtr",
+      "subTablePtr": "{name}_SubTablePtr",
+      "runInit": "{name}_Init{n}",
+      "dhsVbl": "{name}_vbl{_subname}",
+      "dhsMain": "{name}_main{_subname}",
+      "dhsTimerA": "{name}_ta{_subname}"
+    }
+  },
+  "aga": true,
+  "agaMachine": "compo"
+}

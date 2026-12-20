@@ -4,6 +4,9 @@ build/
 uae/dh0/*
 !uae/dh0/*/
 uae/dh0/s/startup-sequence
+
+# MRocket2 (sync/*.wav is the LSP audio reference, rendered from music/thiesen.mod)
+sync/*.wav
 /sync/recordings
+/sync/screenshots
 uae/winuae.exe
-sync/music-preview.wav
