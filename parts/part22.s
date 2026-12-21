@@ -3,6 +3,7 @@ P22_LINE_HEIGHT  EQU TEXTWRITER_CHAR_HEIGHT+4                        ; 20
 P22_TEXT_Y       EQU (SCREEN_HEIGHT-P22_LINES*P22_LINE_HEIGHT)/2     ; Centred block: 78
 P22_TEXT_COLUMNS EQU 15                                              ; Widest line in Part22_Text
 P22_TEXT_X       EQU ((SCREEN_WIDTH/TEXTWRITER_CHAR_WIDTH-P22_TEXT_COLUMNS)/2)*TEXTWRITER_CHAR_WIDTH ; Block centred, lines left aligned: 96
+P22_FRAMES_PER_CHAR EQU 2                                            ; Typing speed: 45 characters take 90 of the part's 252 frames
 
               SECTION    Part22, CODE_P
 
@@ -13,17 +14,13 @@ Part22_Init:
               jsr        WaitBlitter                                 ; The CPU draws into it next
 
               lea        Part22_Text,a0
-              move.w     #P22_TEXT_Y,d1
-.line:
-              lea        Screen,a1
+              lea        Part22_TextEnd,a1
+              lea        Screen,a2
               move.w     #P22_TEXT_X,d0
-              jsr        TextWriter_DrawString
-.next:
-              tst.b      (a0)+                                       ; Past the line's 0
-              bne.s      .next
-              add.w      #P22_LINE_HEIGHT,d1
-              cmp.l      #Part22_TextEnd,a0
-              blo.s      .line
+              move.w     #P22_TEXT_Y,d1
+              moveq      #P22_LINE_HEIGHT,d2
+              moveq      #P22_FRAMES_PER_CHAR,d3
+              jsr        TextWriter_Start
 
               lea        Screen,a0
               lea        Part22_BitplanePointers+2,a1
@@ -35,7 +32,7 @@ Part22_Init:
               rts
 
 Part22_Run:
-              rts
+              jmp        TextWriter_Update
 
 Part22_Interrupt:
               rts
