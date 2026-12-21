@@ -1,9 +1,9 @@
 P4_LINES       EQU 8                                                   ; In Part4_Text
 P4_LINE_HEIGHT EQU TEXTWRITER_CHAR_HEIGHT+4                            ; 20
 P4_TEXT_Y      EQU (SCREEN_HEIGHT-P4_LINES*P4_LINE_HEIGHT)/2           ; Centred block: 48
-P4_FRAMES_PER_CHAR EQU 2                                               ; Typing speed
-P4_SENTENCE_WAIT EQU 50                                                ; One second (PAL) after each sentence
-; 188 characters * 2 + 2 sentences * 50 = 476 of the part's 498 frames
+P4_FRAMES_PER_CHAR EQU 3                                               ; Typing speed
+P4_SENTENCE_WAIT EQU 40                                                ; 0.8 seconds (PAL) after each sentence
+; Last character at frame 1 + 187 * 3 + 2 * 40 = 642 of the part's 690 (PART4_LENGTH): ~1 second held at the end
 
              SECTION    Part4, CODE_P
 
