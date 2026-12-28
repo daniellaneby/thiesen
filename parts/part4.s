@@ -48,15 +48,15 @@ Part4_Text:  dc.b       "Almost 30 years ago, a couple of",0
              dc.b       "someone's hard drive ever since.",TEXTWRITER_WAIT,P4_SENTENCE_WAIT,0
              dc.b       "It was recently rediscovered, and",0
              dc.b       "soon the decision was made to",0
-             dc.b       "finish it once and for all.",TEXTWRITER_WAIT,P4_CLEAR_WAIT,0
+             dc.b       "finish it.",TEXTWRITER_WAIT,P4_CLEAR_WAIT,0
 
              dc.b       TEXTWRITER_CLEAR,0                                                       ; And a line down: 6 lines centred in the 8
-             dc.b       "The original title was",0
+             dc.b       "The name of the demo was",0
              dc.b       "'Tribune to Thiessen",0
              dc.b       "by M",159,"n i cyckel byxor',",0
              dc.b       "which is probably some kind of",0
-             dc.b       "world record in the number of",0
-             dc.b       "spelling errors.",0
+             dc.b       "world record for most spelling",0
+             dc.b       "errors in a scene release.",0
 Part4_TextEnd:
              EVEN
 
