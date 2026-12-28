@@ -1,9 +1,10 @@
-P4_LINES           EQU 8                                                                         ; In Part4_Text
+P4_LINES           EQU 8                                                                         ; In the first block of Part4_Text, the tallest
 P4_LINE_HEIGHT     EQU TEXTWRITER_CHAR_HEIGHT+4                                                  ; 20
 P4_TEXT_Y          EQU (SCREEN_HEIGHT-P4_LINES*P4_LINE_HEIGHT)/2                                 ; Centred block: 48
 P4_FRAMES_PER_CHAR EQU 3                                                                         ; Typing speed
-P4_SENTENCE_WAIT   EQU 40                                                                        ; 0.8 seconds (PAL) after each sentence
-; Last character at frame 1 + 245 * 3 + 2 * 40 = 816 of the part's 882 (PART4_LENGTH): ~1.3 seconds held at the end
+P4_SENTENCE_WAIT   EQU 12                                                                        ; 0.24 seconds (PAL) after a sentence
+P4_CLEAR_WAIT      EQU 80                                                                        ; 1.6 seconds with the whole first block before it is cleared
+; Last character at frame 1 + 386 * 3 + 2 * 12 + 80 = 1263 of the part's 1362 (PART4_LENGTH): ~2 seconds held at the end
 
              SECTION    Part4, CODE_P
 
@@ -39,7 +40,7 @@ Part4_Interrupt:
 
              SECTION    Part4_Data, DATA_P
 
-; P4_LINES lines, 0-terminated, at most 40 characters each.
+; Two blocks of 0-terminated lines, at most 40 characters each. 159 is the a with dots in the font (gfx/AMIGAROM.png).
 Part4_Text:  dc.b       "Almost 30 years ago, a couple of",0
              dc.b       "teenagers started working on a demo.",TEXTWRITER_WAIT,P4_SENTENCE_WAIT,0
              dc.b       "It was never finished and",0
@@ -47,7 +48,15 @@ Part4_Text:  dc.b       "Almost 30 years ago, a couple of",0
              dc.b       "someone's hard drive ever since.",TEXTWRITER_WAIT,P4_SENTENCE_WAIT,0
              dc.b       "It was recently rediscovered, and",0
              dc.b       "soon the decision was made to",0
-             dc.b       "finish it once and for all.",TEXTWRITER_WAIT,P4_SENTENCE_WAIT,0             
+             dc.b       "finish it once and for all.",TEXTWRITER_WAIT,P4_CLEAR_WAIT,0
+
+             dc.b       TEXTWRITER_CLEAR,0                                                       ; And a line down: 6 lines centred in the 8
+             dc.b       "The original title was",0
+             dc.b       "'Tribune to Thiessen",0
+             dc.b       "by M",159,"n i cyckel byxor',",0
+             dc.b       "which is probably some kind of",0
+             dc.b       "world record in the number of",0
+             dc.b       "spelling errors.",0
 Part4_TextEnd:
              EVEN
 

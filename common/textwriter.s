@@ -14,6 +14,7 @@ TEXTWRITER_COLUMNS            EQU SCREEN_WIDTH/TEXTWRITER_CHAR_WIDTH ; 40 charac
 
 ; Commands, written into the text between characters:
 TEXTWRITER_WAIT               EQU 1                                  ; Then a byte, 1-255: frames to wait on top of the usual interval. dc.b "Hello",TEXTWRITER_WAIT,50," world",0
+TEXTWRITER_CLEAR              EQU 2                                  ; Clears the whole bitplane; what follows is typed from the first line again. dc.b "Page 1",0,TEXTWRITER_CLEAR,"Page 2",0
 
 ;************************************************************************
 ; Sets up a block of text for TextWriter_Update to type. The lines are
@@ -21,11 +22,13 @@ TEXTWRITER_WAIT               EQU 1                                  ; Then a by
 ; Typing a 0 takes no frames: the next line's first character comes
 ; one interval after the last character of the line before.
 ; TEXTWRITER_WAIT,n anywhere in a line holds the next character back n more frames.
+; TEXTWRITER_CLEAR blanks the whole bitplane and moves back up to d1's y. It takes
+; one character's interval, and a wait just before it holds the old text on screen.
 ;
 ; Input:
 ; a0 - the first line
 ; a1 - the end of the text, just past the last line's 0
-; a2 - destination bitplane address (BYTES_PER_ROW bytes a line)
+; a2 - destination bitplane address (BYTES_PER_ROW bytes a line, BYTES_PER_BITPLANE in all, in chip memory)
 ; d0.w - x in pixels of every line, rounded down to a multiple of 8; -1 centres each line
 ; d1.w - y in lines of the first line
 ; d2.w - line height in lines
@@ -41,9 +44,11 @@ TextWriter_Start:
                           move.l          a0,TextWriter_Next
                           move.l          a1,TextWriter_End
                           move.w          d0,TextWriter_X
+                          move.l          a2,TextWriter_Bitplane
                           mulu            #BYTES_PER_ROW,d1
                           add.l           d1,a2
                           move.l          a2,TextWriter_Row
+                          move.l          a2,TextWriter_FirstRow
                           mulu            #BYTES_PER_ROW,d2
                           move.w          d2,TextWriter_LineBytes
                           move.w          d3,TextWriter_FramesPerChar
@@ -58,7 +63,7 @@ TextWriter_Start:
 ; Sets the column of a line's first character, from TextWriter_X.
 ;
 ; Input:
-; a0 - the line, 0-terminated, at most TEXTWRITER_COLUMNS characters (commands not counted)
+; a0 - the line, ended by 0 or TEXTWRITER_CLEAR, at most TEXTWRITER_COLUMNS characters (commands not counted)
 ;
 ; Output:
 ; TextWriter_Column set
@@ -81,6 +86,8 @@ TextWriter_StartLine:
 
                           tst.b           (a0)
                           beq.s           .measured
+                          cmp.b           #TEXTWRITER_CLEAR,(a0)
+                          beq.s           .measured                              ; What follows is measured after the clear
                           cmp.b           #TEXTWRITER_WAIT,(a0)+
                           bne.s           .count
                           addq.l          #1,a0                                  ; Past the frame count: takes no column
@@ -106,18 +113,18 @@ TextWriter_StartLine:
 ;************************************************************************
 ; Counts a frame and, every TextWriter_FramesPerChar frames, types the next
 ; character, each glyph replacing the pixels under it, or starts a
-; TEXTWRITER_WAIT, which takes that frame without typing. Does nothing once
-; the text is typed, or before TextWriter_Start.
+; TEXTWRITER_WAIT or does a TEXTWRITER_CLEAR, which take that frame without
+; typing. Does nothing once the text is typed, or before TextWriter_Start.
 ;
 ; Input:
-; -
+; a6 - CUSTOM
 ;
 ; Output:
 ; All registers preserved
 ;************************************************************************
 TextWriter_Update:
 
-                          movem.l         d0/d2-d3/a0/a2-a3,-(sp)
+                          movem.l         d0-d3/a0/a2-a3,-(sp)
 
                           move.l          TextWriter_Next,a0
                           cmp.l           TextWriter_End,a0
@@ -143,10 +150,24 @@ TextWriter_Update:
                           .draw:
 
                           cmp.b           #TEXTWRITER_WAIT,d2
-                          bne.s           .glyph
+                          bne.s           .notWait
                           move.b          (a0)+,d2                               ; Frames to wait
                           beq.s           .char                                  ; 0: no wait
                           move.w          d2,TextWriter_Countdown
+                          bra.s           .store
+
+                          .notWait:
+
+                          cmp.b           #TEXTWRITER_CLEAR,d2
+                          bne.s           .glyph
+                          move.l          a0,a2
+                          move.l          TextWriter_Bitplane,a0
+                          move.w          #(SCREEN_HEIGHT<<6)|(SCREEN_WIDTH>>4),d0
+                          jsr             BlitterClear                           ; Trashes d1
+                          jsr             WaitBlitter                            ; The CPU draws into it next
+                          move.l          a2,a0
+                          move.l          TextWriter_FirstRow,TextWriter_Row
+                          bsr.w           TextWriter_StartLine
                           bra.s           .store
 
                           .glyph:
@@ -180,7 +201,7 @@ TextWriter_Update:
 
                           .done:
 
-                          movem.l         (sp)+,d0/d2-d3/a0/a2-a3
+                          movem.l         (sp)+,d0-d3/a0/a2-a3
 
                           rts
 
@@ -189,6 +210,8 @@ TextWriter_Update:
 TextWriter_Next:          dc.l       0                                           ; Next character to type
 TextWriter_End:           dc.l       0                                           ; Just past the text
 TextWriter_Row:           dc.l       0                                           ; Top of the current line in the bitplane
+TextWriter_FirstRow:      dc.l       0                                           ; Row of the first line, for TEXTWRITER_CLEAR
+TextWriter_Bitplane:      dc.l       0                                           ; Start of the bitplane, for TEXTWRITER_CLEAR
 TextWriter_LineBytes:     dc.w       0                                           ; Line height * BYTES_PER_ROW
 TextWriter_X:             dc.w       0                                           ; x in pixels of every line; -1 centres each line
 TextWriter_Column:        dc.w       0                                           ; Of the next character
