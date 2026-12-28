@@ -104,6 +104,7 @@ MainLoop:
                        ENDIF
                        INCLUDE        "common/textwriter.s"                                                              ; Static text into a bitplane; after music.s, as it ends in a data section
                        INCLUDE        "common/videoloop.s"                                                               ; Video strip player for parts 5 and up; defines VideoLoop_Strip, so before the parts
+                       INCLUDE        "common/c2p.s"                                                                       ; Kalms' c2p2x2_8_c5_gen, chunky to 8 bitplanes, for part 23
 
 ***********************************
 ********** Definitions ************
@@ -139,6 +140,7 @@ MainLoop:
                        INCLUDE        "parts/part20.s"
                        INCLUDE        "parts/part21.s"
                        INCLUDE        "parts/part22.s"
+                       INCLUDE        "parts/part23.s"
                        INCLUDE        "sync/sync_code.s"                                     ; Sync_ApplyTracks, Sync_FindSub
 
 ***********************************
