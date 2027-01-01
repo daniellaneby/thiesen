@@ -2,11 +2,11 @@
     "version": "0.2.0",
     "configurations": [
         {
-            // A1200 at its own speed with 64 MB fast RAM, KS 3.1. 64 MB needs 32-bit addressing,
-            // which the A1200's own 68EC020 doesn't have: this is a full 68020.
+            // A1200 at its own speed with 8 MB fast RAM, KS 3.1. 8 MB is the most that fits the 24-bit
+            // addressing of the A1200's own 68EC020.
             "type": "amiga-assembly",
             "request": "launch",
-            "name": "WinUAE Debug (A1200, 68020, 64 MB fast, KS 3.1)",
+            "name": "WinUAE Debug (A1200, 68EC020, 8 MB fast, KS 3.1)",
             "stopOnEntry": false,
             "program": "${workspaceFolder}/uae/dh0/debug",
             "remoteProgram": "SYS:debug",
@@ -17,7 +17,7 @@
                 "-s",
                 "cpu_model=68020",
                 "-s",
-                "cpu_24bit_addressing=false",
+                "cpu_24bit_addressing=true",
                 "-s",
                 "cpu_speed=real",
                 "-s",
@@ -27,9 +27,9 @@
                 "-s",
                 "chipmem_size=4",
                 "-s",
-                "fastmem_size=0",
+                "fastmem_size=8",
                 "-s",
-                "z3mem_size=64",
+                "z3mem_size=0",
                 "-s",
                 "filesystem=rw,dh0:${workspaceFolder}/uae/dh0"
             ],
